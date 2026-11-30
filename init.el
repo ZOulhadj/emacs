@@ -191,6 +191,7 @@
           compilation-ask-about-save nil
           compilation-auto-jump-to-first-error t
           compilation-max-output-line-length nil
+          compilation-skip-threshold 2
           compilation-finish-functions
           (list (lambda (buf status)
                   (when (string-match-p "finished" status)
@@ -498,6 +499,9 @@
    (c++-ts-mode-hook . eglot-ensure)
    (python-ts-mode-hook . eglot-ensure)
    (zig-mode-hook . eglot-ensure)))
+
+(use-package dape
+  :straight t)
 
 (use-package erc
   :disabled
