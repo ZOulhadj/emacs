@@ -492,6 +492,7 @@
   ;;                         (when (eglot-managed-p)
   ;;                           (eglot-code-actions nil nil "source.fixAll" t)))
   ;;                       nil t)))
+  (setopt jsonrpc-event-hook nil)
   :hook
   ((c-ts-mode-hook . eglot-ensure)
    (c++-ts-mode-hook . eglot-ensure)
