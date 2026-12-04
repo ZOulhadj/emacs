@@ -166,7 +166,9 @@
   :config
   (global-hl-line-mode 1))
 
+;; TODO: Seems to be very slow when opening files 
 (use-package which-key
+  :disabled
   :init
   (setopt which-key-show-early-on-C-h nil
           which-key-idle-delay 1.0
@@ -606,6 +608,7 @@
 
 (use-package exec-path-from-shell
   :straight t
+  :if (memq window-system '(mac ns x))
   :config
   (exec-path-from-shell-initialize))
 
@@ -847,6 +850,7 @@
   (setopt elfeed-feeds '(("https://ziglang.org/devlog/index.xml" zig))))
 
 (use-package notmuch
+  :disabled
   :straight t)
 
 (use-package ace-window
