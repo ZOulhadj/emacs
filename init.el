@@ -849,10 +849,6 @@
   :config
   (setopt elfeed-feeds '(("https://ziglang.org/devlog/index.xml" zig))))
 
-(use-package notmuch
-  :disabled
-  :straight t)
-
 (use-package ace-window
   :straight t
   :bind
