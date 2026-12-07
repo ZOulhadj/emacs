@@ -279,7 +279,7 @@
   (global-auto-revert-non-file-buffers t)
   (auto-revert-remote-files nil)
   (auto-revert-verbose nil)
-  (auto-revert-use-notify nil)
+  (auto-revert-use-notify t)
   (auto-revert-interval 2))
 
 (use-package simple
