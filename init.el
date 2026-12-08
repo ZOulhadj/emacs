@@ -103,7 +103,10 @@
   (blink-cursor-mode -1)
   (menu-bar-mode -1)
   :config
+  (prefer-coding-system 'utf-8)
   (set-default-coding-systems 'utf-8)
+  (set-terminal-coding-system 'utf-8)
+  (set-keyboard-coding-system 'utf-8)
   (put 'narrow-to-region 'disabled nil)
 
   (set-face-attribute 'font-lock-comment-face nil
