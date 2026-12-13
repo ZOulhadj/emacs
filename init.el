@@ -44,6 +44,8 @@
   :bind
   ("<mouse-2>" . nil)
   ("<mouse-3>" . nil)
+  ("<mouse-8>" . previous-buffer)
+  ("<mouse-9>" . next-buffer)
   ("C-x k" . kill-current-buffer)
   ("C-c r" . recompile)
   :init
@@ -1017,8 +1019,7 @@
 
 ; Extra stuff that I will need to clean up.
 
-(setopt safe-local-variable-directories
-        '("~/dev/engine"))
+(add-to-list 'safe-local-variable-directories "~/dev/engine")
 
 (defun zo/rename-current-buffer-file ()
   "Renames current buffer and file it is visiting."
