@@ -76,7 +76,7 @@
 
           sentence-end-double-space nil
           fill-column 80
-          
+
           ;; scroll-preserve-screen-position t
           ;; scroll-margin 0
           ;; hscroll-margin 2
@@ -84,8 +84,9 @@
           ;; auto-window-vscroll nil
           ;; scroll-conservatively 10000
           )
-  
-  (setq-default mode-line-format
+
+  (setq-default truncate-lines t
+                mode-line-format
                 '("%e" mode-line-front-space
                   (:propertize
                    ("" mode-line-mule-info mode-line-client mode-line-modified
@@ -93,7 +94,8 @@
                    display (min-width (5.0)))
                   mode-line-frame-identification mode-line-buffer-identification "   "
                   mode-line-position (vc-mode vc-mode) "  " mode-line-modes
-                  mode-line-misc-info mode-line-end-spaces))
+                  mode-line-misc-info mode-line-end-spaces)
+                )
 
   ;; Disable bindings for suspending Emacs in graphical mode
   (when (display-graphic-p)
@@ -165,7 +167,7 @@
 
 (use-package fringe
   :config
-  (fringe-mode '(8 . 0)))
+  (fringe-mode '(8 . 8)))
 
 (use-package hl-line
   :config
@@ -286,23 +288,6 @@
   (auto-revert-verbose nil)
   (auto-revert-use-notify t)
   (auto-revert-interval 2))
-
-(use-package simple
-  :bind (:map global-map
-              ("RET" . newline-and-indent))
-  :init
-  (setopt read-extended-command-predicate #'command-completion-default-include-p ; hide commands (M-x) that are not supported in the current mode)
-          column-number-mode t
-          next-line-add-newlines nil
-          kill-do-not-save-duplicates t)
-  (setq-default indent-tabs-mode nil
-                tab-width 4
-                standard-indent 4
-                indent-line-function #'indent-relative-first-indent-point)
-  :config
-  (visual-line-mode -1)
-  (size-indication-mode 1)
-  (set-default 'truncate-lines t))
 
 (use-package time
   :init
@@ -529,11 +514,6 @@
   :config
   (keyfreq-mode 1)
   (keyfreq-autosave-mode 1))
-
-(use-package ultra-scroll
-  :straight t
-  :config
-  (ultra-scroll-mode t))
 
 (use-package dired-subtree
   :straight t
