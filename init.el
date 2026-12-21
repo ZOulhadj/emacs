@@ -302,6 +302,7 @@
   (display-line-numbers-type t)
   :config
   (global-display-line-numbers-mode t)
+  (column-number-mode t)
   :hook
   (prog-mode-hook . display-line-numbers-mode))
 
@@ -474,6 +475,14 @@
   ;; (eldoc-echo-area-use-multiline-p nil)
 
   :config
+  (setopt eglot-ignored-server-capabilities
+        '(:hoverProvider
+          :documentHighlightProvider
+          :documentFormattingProvider
+          :documentRangeFormattingProvider
+          :documentOnTypeFormattingProvider
+          :foldingRangeProvider
+          :inlayHintProvider))
   (add-to-list 'eglot-server-programs
                `(zig-mode . ("zls")))
   ;; (setq-default eglot-workspace-configuration
